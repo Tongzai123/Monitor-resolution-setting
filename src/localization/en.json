@@ -17,6 +17,8 @@
     "GENERIC_DISPLAY_SINGLE": "Display",
     "GENERIC_ALL_DISPLAYS": "All Displays",
     "GENERIC_REFRESH_DISPLAYS": "Refresh displays",
+    "TRAY_RESTART_EXPLORER": "Restart Windows Explorer",
+    "TRAY_RESTART_EXPLORER_ERROR": "Windows could not complete the Explorer restart.",
     "GENERIC_MINIMUM": "Min",
     "GENERIC_MAXIMUM": "Max",
     "GENERIC_CALIBRATION_POINT": "Calibration Point",

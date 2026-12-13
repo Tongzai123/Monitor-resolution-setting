@@ -17,6 +17,8 @@
     "GENERIC_DISPLAY_SINGLE": "顯示器",
     "GENERIC_ALL_DISPLAYS": "所有顯示器",
     "GENERIC_REFRESH_DISPLAYS": "重新整理顯示器清單",
+    "TRAY_RESTART_EXPLORER": "重新啟動檔案總管",
+    "TRAY_RESTART_EXPLORER_ERROR": "Windows 無法完成檔案總管的重新啟動。",
     "GENERIC_MINIMUM": "最小值",
     "GENERIC_MAXIMUM": "最大值",
     "GENERIC_NO_DISPLAYS": "未偵測到顯示器，請將其接上電腦。",

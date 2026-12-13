@@ -79,7 +79,7 @@ let updateKnownDisplaysTimeout
 const monitorRules = require('./monitor-rules.json')
 const knownDDCBrightnessVCPs = monitorRules?.ddcBrightnessCodes
 
-const { fork, exec } = require('child_process');
+const { fork, exec, execFile } = require('child_process');
 const { VerticalRefreshRateContext, addDisplayChangeListener } = require("win32-displayconfig");
 const w32disp = require("win32-displayconfig");
 const refreshCtx = new VerticalRefreshRateContext();
@@ -3723,6 +3723,29 @@ async function recreateTray() {
   recreatingTray = false
 }
 
+let restartingExplorer = false
+function restartExplorer() {
+  if (restartingExplorer) return
+  const powershell = path.join(process.env.SystemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe')
+  // Let the helper finish restarting the shell even if the tray app exits during the delay.
+  const command = [
+    "$ErrorActionPreference = 'Stop'",
+    "& (Join-Path $env:SystemRoot 'System32/taskkill.exe') /f /im explorer.exe",
+    "$killExitCode = $LASTEXITCODE",
+    "Start-Sleep -Seconds 3",
+    "Start-Process -FilePath (Join-Path $env:SystemRoot 'explorer.exe')",
+    "exit $killExitCode"
+  ].join('; ')
+  restartingExplorer = true
+  execFile(powershell, ['-NoProfile', '-NonInteractive', '-Command', command], { windowsHide: true }, error => {
+    restartingExplorer = false
+    if (error) {
+      console.error("Couldn't restart Windows Explorer", error)
+      dialog.showErrorBox(T.t("TRAY_RESTART_EXPLORER"), T.t("TRAY_RESTART_EXPLORER_ERROR"))
+    }
+  })
+}
+
 function setTrayMenu() {
   if (tray === null) return false;
 
@@ -3733,6 +3756,7 @@ function setTrayMenu() {
     getResolutionTrayMenuItem(),
     getPausableSeparatorMenuItem(),
     { label: T.t("GENERIC_REFRESH_DISPLAYS"), type: 'normal', click: () => refreshMonitors(true, true) },
+    { label: T.t("TRAY_RESTART_EXPLORER"), type: 'normal', click: restartExplorer },
     { label: T.t("GENERIC_SETTINGS"), type: 'normal', click: createSettings },
     { type: 'separator' },
     getDebugTrayMenuItems(),

@@ -14,6 +14,8 @@
     "GENERIC_DISPLAY_SINGLE": "显示器",
     "GENERIC_ALL_DISPLAYS": "所有显示器",
     "GENERIC_REFRESH_DISPLAYS": "刷新显示器列表",
+    "TRAY_RESTART_EXPLORER": "重启资源管理器",
+    "TRAY_RESTART_EXPLORER_ERROR": "Windows 未能完成资源管理器的重启。",
     "GENERIC_MINIMUM": "最小值",
     "GENERIC_MAXIMUM": "最大值",
     "GENERIC_NO_DISPLAYS": "未检测到显示器，请将显示器连接到您的电脑。",
